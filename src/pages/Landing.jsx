@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import styled from "styled-components";
-import ListingsCarousel from "../components/ListingsCarousel.jsx";
+// import ListingsCarousel from "../components/ListingsCarousel.jsx";
 // import TextCarousel from "../components/TextCarousel.jsx";
 
 const Header = styled.h1`
@@ -19,7 +19,7 @@ const Header = styled.h1`
 const SubHeader = styled.p`
   margin: 0;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--foreground);
   opacity: ${props => (props.$visible ? 1 : 0)};
   transform: translateY(${props => (props.$visible ? '0' : '8px')});
   transition: opacity 700ms ease 120ms, transform 700ms ease 120ms;
@@ -75,12 +75,7 @@ const ButtonWrapper = styled.div`
   }
 `;
 
-const Note = styled.p`
-  margin: 8px 0 0;
-  color: var(--muted);
-  text-align: center;
-  font-size: 14px;
-`;
+// Note removed; no longer used on Landing
 
 const BlinkingCircle = styled.div`
   width: 6px;
@@ -154,37 +149,36 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="container">
-      <div className="stack" style={{ gap: 12 }}>
+    <div className="container" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+      <div className="inner-wrapper" style={{ width: '100%', marginTop: '-100px'}}>
+        <div className="stack" style={{ gap: 12 }}>
         <BackdropGlow />
         <HeaderSection>
           <div style={{ display: 'flex', justifyContent: 'center'}}>
             <ComingSoonBadge>
               <BlinkingCircle />
-              Coming Soon
+              We are researching the best network for SaaS acquisitions
             </ComingSoonBadge>
           </div>
           <div style={{ display: 'grid', gap: 12 }}>
-            <Header className="title" $visible={isLoaded}>What you&apos;ve created is valuable. <Emphasis>Let the right buyer see its worth.</Emphasis></Header>
-            <SubHeader className="subtitle" $visible={isLoaded}> We’re building the only curated marketplace designed exclusively for bootstrapped SaaS startups. Founding sellers get 0% upfront fees, verified premium buyers, and fast, transparent exits — without brokers, lock-ins, or noise from non-SaaS listings.
-            <br/> <Emphasis>Join the waitlist to be first in line.</Emphasis> </SubHeader>
+            <Header className="title" $visible={isLoaded}>Built to solve. Ready to be found. <Emphasis> Building the platform Saas creators and seekers need with the help of the community.</Emphasis></Header>
+            <SubHeader className="subtitle" $visible={isLoaded}>Launchexit is a private, human-verified network where profitable SaaS businesses meet qualified buyers for acquisitions. We match serious buyers with verified, active listings through a simple, email-first channel. <Emphasis> Help us optimize the best network for SaaS acquisitions by filling out the form below.</Emphasis> </SubHeader>
           </div>
           <div style={{ marginTop: '8px' }}>
             <Row role="group" aria-label="Join waitlist">
               <ButtonWrapper>
-                <button className="button primary" onClick={() => navigate("/sell")}>Join as a Founding Seller</button>
+                <button className="button primary" onClick={() => navigate("/sell")}>Contribute as a Seller</button>
               </ButtonWrapper>
               <ButtonWrapper>
-                <button className="button secondary" onClick={() => navigate("/buy")}>Join as a Buyer</button>
+                <button className="button" onClick={() => navigate("/buy")}> Contribute as a Buyer </button>
               </ButtonWrapper>
             </Row>
           </div>
         </HeaderSection>
-        <div style={{ display: 'grid', gap: 6 }}>
+        {/* <div style={{ display: 'grid', gap: 6 }}>
           <ListingsCarousel />
-          {/* <TextCarousel /> */}
+        </div> */}
         </div>
-        <Note>Early access • Premium Listing perk • Priority visibility on launch</Note>
       </div>
     </div>
   );
